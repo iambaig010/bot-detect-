@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import signalRouter from './routes/signal';
+import statsRouter from './routes/stats';
 import { initDB } from './services/db';
 
 dotenv.config();
@@ -17,6 +18,7 @@ app.get('/health', (_req, res) => {
 });
 
 app.use('/api', signalRouter);
+app.use('/api/stats', statsRouter);
 
 async function start() {
   await initDB();

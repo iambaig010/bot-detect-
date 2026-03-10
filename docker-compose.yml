@@ -15,6 +15,15 @@ services:
     volumes:
       - ./gateway/src:/app/src
 
+  dashboard:
+    build: ./dashboard
+    ports:
+      - "5173:5173"
+    depends_on:
+      - gateway
+    volumes:
+      - ./dashboard/src:/app/src
+
   postgres:
     image: postgres:16-alpine
     restart: always
